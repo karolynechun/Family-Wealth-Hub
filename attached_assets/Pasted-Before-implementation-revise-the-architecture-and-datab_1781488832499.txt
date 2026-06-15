@@ -1,0 +1,494 @@
+Before implementation, revise the architecture and database design with the following mandatory requirements.
+
+These changes are required before coding begins.
+
+================================================
+PROJECT GOAL
+============
+
+This application is not a simple household ledger.
+
+It should function as a long-term Family Finance Operating System.
+
+The owner has no programming knowledge.
+
+The system must be usable and maintainable for 5~10+ years without requiring code changes.
+
+Most customizations must be possible through the web interface.
+
+Do NOT generate code yet.
+
+Update the architecture, database schema, page structure, component structure, and implementation phases first.
+
+================================================
+
+1. ACCOUNT MANAGEMENT MODULE
+   ================================================
+
+Add a dedicated Accounts module.
+
+Purpose:
+Track actual balances by bank accounts and investment accounts.
+
+Entity:
+
+accounts
+
+Fields:
+
+* id
+* householdId
+* ownerId
+* accountName
+* institution
+* accountType
+  (checking, savings, ISA, IRP, brokerage, cash, etc.)
+* currentBalance
+* currency
+* isActive
+* createdAt
+* updatedAt
+
+Dashboard must display:
+
+* Account balances
+* Total cash
+* Total deposits
+* Total investment account balances
+
+================================================
+2. CARD MANAGEMENT MODULE
+=========================
+
+Entity:
+
+cards
+
+Fields:
+
+* id
+* householdId
+* ownerId
+* cardName
+* issuer
+* spendingRequirement
+* currentSpend
+* statementDate
+* paymentDate
+* benefitsDescription
+* isActive
+
+Dashboard widget:
+
+Card Performance
+
+Display:
+
+* Current Spend
+* Requirement
+* Achievement %
+* Remaining Amount
+
+================================================
+3. MONTHLY SNAPSHOT SYSTEM
+==========================
+
+Add historical net worth tracking.
+
+Entity:
+
+monthlySnapshots
+
+Fields:
+
+* id
+
+* householdId
+
+* year
+
+* month
+
+* totalAssets
+
+* totalLiabilities
+
+* netWorth
+
+* cashAssets
+
+* investmentAssets
+
+* retirementAssets
+
+* monthlyIncome
+
+* monthlyExpense
+
+* createdAt
+
+Requirements:
+
+* automatic monthly snapshot generation
+* dashboard charts use snapshot history
+* historical net worth analysis
+
+================================================
+4. PROPERTY MANAGEMENT MODULE
+=============================
+
+Prepare future property support.
+
+Entity:
+
+properties
+
+Fields:
+
+* id
+
+* householdId
+
+* ownerId
+
+* propertyName
+
+* propertyType
+
+* purchasePrice
+
+* currentValue
+
+* mortgageBalance
+
+* address
+
+* createdAt
+
+Module can be disabled initially but database structure must exist.
+
+================================================
+5. DOCUMENT STORAGE MODULE
+==========================
+
+Entity:
+
+documents
+
+Fields:
+
+* id
+
+* householdId
+
+* uploadedBy
+
+* fileName
+
+* documentType
+
+  receipt
+  insurance
+  contract
+  investment
+  tax
+  other
+
+* fileUrl
+
+* uploadedAt
+
+Used for:
+
+* receipts
+* insurance contracts
+* financial statements
+* investment records
+* tax documents
+
+================================================
+6. TRANSACTION ARCHITECTURE
+===========================
+
+Replace separate income and expense architecture.
+
+Use unified transaction model.
+
+Entity:
+
+transactions
+
+Fields:
+
+* id
+
+* householdId
+
+* ownerId
+
+* type
+
+  income
+  expense
+  transfer
+  investment
+  dividend
+
+* amount
+
+* accountId
+
+* categoryId
+
+* date
+
+* memo
+
+* attachmentUrl
+
+* createdAt
+
+Benefits:
+
+* account-to-account transfer support
+* cleaner reporting
+* future scalability
+
+================================================
+7. DASHBOARD IMPROVEMENTS
+=========================
+
+Add the following widgets.
+
+Account Overview
+
+Examples:
+
+* Kookmin Bank
+* Toss Bank
+* ISA
+* Brokerage Accounts
+
+Display balances.
+
+---
+
+Card Overview
+
+Display:
+
+* current spend
+* target spend
+* achievement %
+
+---
+
+Budget Overview
+
+Display:
+
+* budget
+* spent
+* remaining
+
+---
+
+Recent Transactions
+
+Display latest transactions.
+
+================================================
+8. CHECKLIST SYSTEM
+===================
+
+Support:
+
+* Weekly Checklist
+* Monthly Checklist
+* Annual Checklist
+
+Fields:
+
+* title
+* assignedUser
+* dueDate
+* completed
+
+================================================
+9. ANNOUNCEMENT SYSTEM
+======================
+
+Support:
+
+* pinned announcements
+* author
+* createdAt
+* updatedAt
+
+================================================
+10. SETTINGS IMPROVEMENTS
+=========================
+
+Owner can modify without code changes:
+
+* dashboard layout
+* widget visibility
+* sidebar menu order
+* theme
+* colors
+* logo
+* site name
+
+================================================
+11. SYSTEM SIMPLIFICATION MODE
+==============================
+
+The system must support multiple operating modes.
+
+Modes:
+
+* Simple Mode
+* Standard Mode
+* Advanced Mode
+
+---
+
+Simple Mode
+
+Only show:
+
+* Dashboard
+* Income & Expense
+* Net Worth
+* Goals
+* Settings
+
+Hide advanced modules automatically.
+
+---
+
+Standard Mode
+
+Default mode.
+
+---
+
+Advanced Mode
+
+Show all modules.
+
+================================================
+12. MODULE MANAGER
+==================
+
+Owner can enable or disable modules.
+
+Examples:
+
+* Investments
+* Insurance
+* Cards
+* FIRE
+* Properties
+* Dividends
+* Budgeting
+
+Disabled modules:
+
+* hidden from menu
+* hidden from dashboard
+* hidden from navigation
+
+No code changes required.
+
+================================================
+13. DASHBOARD BUILDER
+=====================
+
+Owner can:
+
+* show/hide widgets
+* reorder widgets
+* save layouts
+* restore defaults
+
+Drag-and-drop support.
+
+================================================
+14. MENU BUILDER
+================
+
+Owner can:
+
+* show/hide menu items
+* reorder menu items
+* save menu layouts
+
+No code changes required.
+
+================================================
+15. BEGINNER MODE
+=================
+
+Support Beginner Mode.
+
+When enabled:
+
+* hide advanced settings
+* hide advanced financial features
+* simplify navigation
+* simplify dashboard
+
+Purpose:
+
+Allow non-technical users to operate the system comfortably.
+
+================================================
+16. RESTORE DEFAULT SETTINGS
+============================
+
+Support one-click reset.
+
+Restore:
+
+* dashboard layout
+* menu layout
+* widget visibility
+* theme settings
+
+================================================
+17. FUTURE EXTENSIBILITY
+========================
+
+Architecture must support future modules:
+
+* Real Estate
+* Loans
+* Tax Tracking
+* Child Accounts
+* Retirement Planning
+* FIRE Simulator
+* Wealth Projection
+
+================================================
+18. IMPLEMENTATION REQUIREMENT
+==============================
+
+DO NOT GENERATE CODE YET.
+
+Update and regenerate:
+
+1. System Architecture
+2. Firebase Data Model
+3. Database Schema
+4. Permission Model
+5. Page Structure
+6. Component Structure
+7. State Management Strategy
+8. Dashboard Architecture
+9. Module System Architecture
+10. Simplification Mode Architecture
+11. Future Expansion Strategy
+12. Revised Development Phases
+
+After that, wait for approval before generating any code.
