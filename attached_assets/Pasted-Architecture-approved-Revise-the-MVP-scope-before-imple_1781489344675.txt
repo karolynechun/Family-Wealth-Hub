@@ -1,0 +1,207 @@
+Architecture approved.
+
+Revise the MVP scope before implementation.
+
+The system is intended to be a Family Finance Operating System, not only a household ledger.
+
+Investments, cards, and insurance must be included in MVP V1 because they directly impact family cash flow, expenses, assets, and financial planning.
+
+However, they do NOT need to be implemented at brokerage-grade or enterprise-grade detail.
+
+Implement lightweight management modules that focus on household financial visibility and dashboard reporting.
+
+================================================
+REVISED MVP V1 SCOPE
+====================
+
+Core Modules:
+
+* Authentication
+* Dashboard
+* Transactions
+* Accounts
+* Goals
+* Checklist
+* Announcements
+* Settings
+
+PLUS
+
+* Investments (Light)
+* Cards (Light)
+* Insurance (Light)
+
+================================================
+LIGHT INVESTMENT MODULE
+=======================
+
+Purpose:
+
+Provide family-level investment visibility.
+
+Not intended to replace brokerage software.
+
+Required:
+
+* Investment Account Name
+
+* Asset Type
+
+  * Korean Stock
+  * US Stock
+  * ETF
+  * Retirement
+  * Other
+
+* Current Value
+
+* Invested Amount
+
+* Monthly Contribution
+
+* Notes
+
+Dashboard:
+
+* Total Investment Assets
+* Investment Allocation
+* Investment Growth
+
+No requirements for:
+
+* trade history
+* order management
+* tax lots
+* brokerage integration
+* real-time stock prices
+
+================================================
+LIGHT CARD MODULE
+=================
+
+Purpose:
+
+Track card spending requirements and monthly usage.
+
+Required:
+
+* Card Name
+* Card Company
+* Spending Requirement
+* Current Spend
+* Statement Date
+* Payment Date
+* Notes
+
+Dashboard:
+
+* Card Progress
+* Remaining Amount To Reach Requirement
+
+No requirements for:
+
+* reward optimization
+* transaction import
+* card company integration
+
+================================================
+LIGHT INSURANCE MODULE
+======================
+
+Purpose:
+
+Track household insurance obligations.
+
+Required:
+
+* Insurance Company
+* Product Name
+* Insured Person
+* Monthly Premium
+* Coverage Type
+* Policy Start Date
+* Notes
+
+Dashboard:
+
+* Monthly Insurance Cost
+* Insurance Summary
+
+No requirements for:
+
+* actuarial calculations
+* claim management
+* policy integrations
+
+================================================
+DASHBOARD CHANGES
+=================
+
+Dashboard must show:
+
+Financial Summary
+
+* Total Assets
+* Total Liabilities
+* Net Worth
+* Monthly Income
+* Monthly Expenses
+* Savings Rate
+
+Investment Summary
+
+* Total Investment Assets
+* Allocation Breakdown
+
+Card Summary
+
+* Card Progress
+* Monthly Card Spend
+
+Insurance Summary
+
+* Total Monthly Insurance Premium
+
+Goals Summary
+
+Checklist
+
+Announcements
+
+Recent Transactions
+
+Account Overview
+
+================================================
+DESIGN PRINCIPLE
+================
+
+This application should provide a complete view of family finances from one screen.
+
+Users should be able to understand:
+
+* Where money comes from
+* Where money goes
+* Current assets
+* Current liabilities
+* Investments
+* Insurance obligations
+* Card spending progress
+* Goal progress
+
+without navigating deeply into multiple modules.
+
+================================================
+IMPLEMENTATION
+==============
+
+Update:
+
+1. MVP Scope
+2. Dashboard Design
+3. Navigation Structure
+4. Database Schema
+
+Then proceed with Phase 1 implementation.
+
+Do not remove existing extensibility architecture.

@@ -1,0 +1,3 @@
+- [Firebase-only architecture](firebase-arch.md) — all data in Realtime DB; no Postgres; Express API server exists but is unused for data
+- [Firebase setup gate](firebase-setup-gate.md) — app shows SetupRequiredPage when VITE_FIREBASE_API_KEY is missing/placeholder; never crashes
+- [Wouter base path](wouter-base.md) — must use `import.meta.env.BASE_URL.replace(/\/$/, "")` as router base for Replit proxy to work
